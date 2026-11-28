@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zhee Cheng — Software Engineering &amp; Artificial Intelligence.">
+  <meta name="color-scheme" content="dark">
+  <title>Zhee Cheng — Software Engineering &amp; AI</title>
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-hover: #171a21;
+      --border: #1e212b;
+      --border-hover: #2e3444;
+      --text: #f0f2f5;
+      --text-secondary: #9ba3b4;
+      --text-muted: #687082;
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.12);
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(600px circle at 50% -120px, rgba(125, 211, 252, 0.07), transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    main {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 6rem) 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .intro {
+      font-size: clamp(1rem, 2.5vw, 1.08rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+    }
+
+    section {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .learning-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .learning-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1.1rem 1.2rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .learning-item:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .item-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      padding-top: 0.15rem;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1.15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .link-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .link-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .link-arrow {
+      margin-left: 0.15rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-btn:hover .link-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    footer {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .learning-item {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        padding: 1rem;
+      }
+
+      .links {
+        flex-direction: column;
+      }
+
+      .link-btn {
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .learning-item,
+      .link-btn,
+      .link-arrow {
+        transition: none;
+      }
+
+      .learning-item:hover {
+        transform: none;
+      }
+
+      .link-btn:hover .link-arrow {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Software Engineering &amp; AI
+      </div>
+      <h1>Zhee Cheng</h1>
+      <p class="intro">
+        I focus on software engineering with a strong interest in Artificial Intelligence—exploring how modern models work and how to turn them into reliable, thoughtful software.
+      </p>
+    </header>
+
+    <section aria-labelledby="learning-heading">
+      <h2 id="learning-heading" class="section-title">What I'm Learning</h2>
+      <ul class="learning-list">
+        <li class="learning-item">
+          <span class="item-index">01</span>
+          <div>
+            <h3 class="item-title">Machine Learning Foundations</h3>
+            <p class="item-desc">Understanding core algorithms, data pipelines, and how models are trained and evaluated.</p>
+          </div>
+        </li>
+        <li class="learning-item">
+          <span class="item-index">02</span>
+          <div>
+            <h3 class="item-title">Deep Learning &amp; LLMs</h3>
+            <p class="item-desc">Exploring neural network architectures, transformers, and effective prompting workflows.</p>
+          </div>
+        </li>
+        <li class="learning-item">
+          <span class="item-index">03</span>
+          <div>
+            <h3 class="item-title">AI-Powered Software Systems</h3>
+            <p class="item-desc">Building clean interfaces, APIs, and dependable applications around intelligent tools.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="connect-heading">
+      <h2 id="connect-heading" class="section-title">Links</h2>
+      <div class="links">
+        <a class="link-btn" href="https://github.com/dang1487" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Replace with your LinkedIn profile URL -->
+        <a class="link-btn" href="https://www.linkedin.com/in/your-linkedin-username" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+          <span>LinkedIn</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Zhee Cheng</span>
+    <span>dang1487.github.io</span>
+  </footer>
+</body>
+</html>
